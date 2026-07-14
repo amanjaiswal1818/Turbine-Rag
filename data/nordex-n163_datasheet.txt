@@ -1,0 +1,37 @@
+NORDEX N163 PLATFORM (5.X AND 6.X VARIANTS) — TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Nordex SE product information.
+
+GENERAL
+- Manufacturer: Nordex SE (Germany), in business since 1985
+- Platform: Delta4000 series
+- N163/5.X variant rated power: 5.80 MW
+- N163/6.X variant rated power: 6.80 MW
+- Both variants share the same 163 m rotor, differing in power electronics
+  and generator configuration to suit different site wind classes
+
+ROTOR (shared across both variants)
+- Rotor diameter: 163 m
+- Swept area: approximately 20,867 m^2
+- Number of blades: 3
+- Cut-in wind speed: 3 m/s
+- Cut-out wind speed: approximately 26 m/s
+
+DRIVETRAIN AND ELECTRICAL
+- Gearbox: planetary-planetary-helical, 3 stages; transmission supplied by
+  Flender, Eickhoff, or ZF Wind Power depending on variant
+- Generator: double-fed induction, slip ring
+- Maximum rotor speed: approximately 10-10.5 rpm depending on variant
+- Maximum generator speed: approximately 1,836 rpm
+- Grid frequency: 50 Hz
+
+DESIGN CONTEXT
+The N163/5.X and its sibling the N149/5.X were designed to extend Nordex's
+Delta4000 product series flexibility approach into the 5 MW+ class, allowing
+the same turbine platform to be optimized for annual energy production,
+power rating, lifetime, or sound requirements depending on the customer's
+site and investment criteria. An optional Cold Climate Package supports
+operation down to -30C.
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published product
+information, prepared for a retrieval-augmented-generation technical demo.

@@ -1,0 +1,44 @@
+WIND TURBINE DRIVETRAIN TYPES — ENGINEERING GLOSSARY (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+Wind turbines convert the slow rotation of the rotor (commonly single-digit
+to low-teens rpm) into electricity, which requires either stepping up the
+rotational speed mechanically or using a generator design suited to slow
+rotation directly. This corpus includes examples of both approaches.
+
+GEARED DRIVETRAINS
+A gearbox sits between the rotor and a higher-speed generator, stepping up
+rotational speed (often by a ratio in the range of roughly 1:90 to 1:100 for
+multi-stage planetary/helical designs) so that a smaller, higher-speed
+generator can be used. Examples in this corpus: the SWT-2.3-101 (3-stage
+planetary/helical gearbox, ratio 1:91) and the Nordex N163 platform
+(3-stage planetary-planetary-helical gearbox). Geared drivetrains have more
+moving parts subject to wear (gear teeth, bearings) but allow a lighter,
+less expensive generator.
+
+DIRECT-DRIVE DRIVETRAINS
+The rotor connects directly to a large, low-speed, multi-pole generator with
+no gearbox stage at all. Examples in this corpus: the GE Haliade-X, the
+Enercon E-160 EP5 (consistent with Enercon's long-standing all-direct-drive
+product philosophy), and Siemens Gamesa's D7-platform and SG 14-222 DD
+offshore models. Direct-drive designs eliminate gearbox failure modes
+entirely, at the cost of a substantially larger and heavier generator.
+
+MEDIUM-SPEED / HYBRID DRIVETRAINS
+Some designs use a single or two-stage gearbox paired with a medium-speed
+permanent-magnet generator, as a middle ground between full direct-drive and
+traditional multi-stage geared designs. The DTU 10MW reference turbine uses
+this medium-speed, multiple-stage-gearbox approach.
+
+WHY IT MATTERS FOR AI/DOCUMENTATION USE CASES
+"Does this turbine have a gearbox" and "what is the gearbox ratio" are
+exactly the kind of factual, source-checkable questions this corpus was
+built to test - and the correct answer depends entirely on which specific
+turbine model is being asked about, since manufacturers commonly offer both
+geared and direct-drive models within the same overall power class.
+
+NOTE ON THIS DOCUMENT
+This is a general engineering glossary summarizing standard, publicly
+documented drivetrain concepts, cross-referencing the specific turbines
+already indexed in this corpus, prepared for a retrieval-augmented-
+generation technical demo.

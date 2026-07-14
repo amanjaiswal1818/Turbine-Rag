@@ -1,0 +1,59 @@
+AEROELASTIC PHENOMENA IN WIND TURBINES — ENGINEERING GLOSSARY (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+Aeroelasticity is the study of the interaction between aerodynamic forces and
+structural flexibility. Wind turbine blades and towers are flexible
+structures operating in a highly dynamic aerodynamic environment, making
+aeroelastic effects a central concern in load calculation and simulation
+tools such as OpenFAST and BHawC-class codes.
+
+FLUTTER
+A potentially destructive instability where aerodynamic and structural
+forces couple in a way that amplifies blade vibration rather than damping
+it, typically involving coupled bending and torsional blade motion. Flutter
+speed is a key design constraint that blade designers must verify their
+design avoids across the full operating wind speed range, with adequate
+margin.
+
+STALL-INDUCED VIBRATION
+On blade sections operating in or near aerodynamic stall (where flow
+separates from the blade surface rather than remaining attached), small
+changes in angle of attack can produce large, nonlinear changes in
+aerodynamic force, potentially exciting blade vibration. This is a
+particular concern for stall-regulated turbine designs and for pitch-
+regulated turbines operating transiently near stall during gusts.
+
+TOWER SHADOW
+As a blade passes in front of the tower, the tower's presence locally
+disturbs the incoming wind flow, producing a brief, periodic reduction in
+aerodynamic force on that blade. This produces a repeating structural load
+at the blade-passing frequency (and its harmonics), which must be accounted
+for in fatigue load calculations.
+
+WIND SHEAR AND ROTATIONAL SAMPLING
+Because wind speed typically increases with height above ground or sea
+level, a rotating blade experiences systematically different wind speeds at
+the top versus the bottom of its rotation. This produces a periodic loading
+pattern synchronized with rotor rotation, distinct from, but often analyzed
+alongside, tower shadow effects.
+
+WAKE EFFECTS
+In multi-turbine wind farms, turbines downstream of others operate in the
+wake of upstream turbines, experiencing reduced wind speed and increased
+turbulence intensity. This affects both energy production and fatigue
+loading for downwind turbines, and is a distinct modeling concern from the
+single-turbine aeroelastic phenomena above, typically requiring separate
+wake or wind-farm-level simulation tools.
+
+RELEVANCE TO AI/DOCUMENTATION TOOLS
+These phenomena are exactly the kind of nuanced, physically-grounded
+concepts an AI documentation or Q&A assistant must handle carefully: getting
+the general concept right is easier than getting turbine-specific numerical
+margins right, which is why validated numerical results should always be
+checked against a certified simulation tool rather than trusted from a
+generated explanation alone.
+
+NOTE ON THIS DOCUMENT
+This is a general engineering glossary summarizing standard, publicly
+documented aeroelastic concepts, prepared for a retrieval-augmented-
+generation technical demo.

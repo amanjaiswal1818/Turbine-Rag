@@ -1,0 +1,30 @@
+SIEMENS SWT-2.3 AND SWT-3.6 LEGACY FAMILY — TECHNICAL OVERVIEW (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens (pre-Gamesa-merger) wind turbine
+brochures.
+
+SWT-2.3 MW FAMILY (companion models to the SWT-2.3-101 already indexed)
+- SWT-2.3-82: optimized for low-wind sites, 82 m rotor diameter
+- SWT-2.3-93: optimized for high-turbulence sites, 93 m rotor diameter
+- SWT-2.3-101: optimized for moderate wind conditions, 101 m rotor diameter
+  (see the dedicated SWT-2.3-101 data sheet already indexed for detailed
+  drivetrain and gearbox specifications)
+- All three share the same 2.3 MW power rating and generator class, varying
+  primarily in rotor diameter and blade design to match different site wind
+  regimes
+
+SWT-3.6 MW FAMILY
+- SWT-3.6-120: onshore/offshore-capable model, part of the same generation
+  of Siemens turbines
+- SWT-3.6-107: earlier, smaller-rotor sibling in the same power class
+
+DESIGN CONTEXT
+This family of turbines predates the 2017 Siemens-Gamesa merger and uses the
+legacy "SWT" naming convention (as opposed to the post-merger "SG" naming
+used for newer platforms like the 5.X and G4 platforms). The pattern of
+offering multiple rotor-diameter variants at a fixed power rating - to match
+different site wind classes - is a recurring design approach across Siemens
+Gamesa's product history, also seen in the D7 and G-platform families.
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly available brochure
+content, prepared for a retrieval-augmented-generation technical demo.

@@ -1,0 +1,48 @@
+GE HALIADE-X (12 MW AND 14 MW VARIANTS) — TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE)
+Source: publicly available GE Vernova / GE Renewable Energy product
+information and industry press coverage. The Haliade-X platform has been
+offered at several power ratings (12, 13, and 14 MW) that share the same
+rotor and structural dimensions.
+
+GENERAL
+- Manufacturer: GE Vernova / GE Renewable Energy (United States)
+- Rated power: 12 MW (original), 13 MW (uprated), 14 MW (current commercial
+  variant) — the 13 MW and 14 MW versions share the same physical dimensions
+  as each other
+- First prototype operation: 2019, at the Port of Rotterdam, Netherlands
+
+ROTOR
+- Rotor diameter: 220 m (an early engineering-drawing analysis suggested a
+  physical rotor diameter closer to 218.2 m, differing slightly from GE's
+  officially communicated 220 m figure)
+- Swept area: approximately 38,000 m^2
+- Number of blades: 3
+- Blade length: approximately 107 m
+- Cut-in wind speed: 3 m/s
+- Cut-out wind speed: approximately 34 m/s
+- Maximum rotor speed: approximately 7.8 rpm
+
+DRIVETRAIN AND ELECTRICAL
+- Drivetrain: direct drive (no gearbox)
+- Generator: permanent magnet synchronous generator (PMSG)
+- Voltage: approximately 3,220-3,323 V depending on power rating variant
+- Grid frequency: 50 Hz
+
+TOWER AND HEIGHT
+- Hub height: approximately 135 m (as reported in early permitting documents
+  for the prototype)
+- Total tip height: approximately 248-260 m depending on site and source
+
+PERFORMANCE AND CONTEXT
+- 12 MW variant reported capacity factor: above 63% in favorable conditions
+- Estimated annual energy production: approximately 67-74 GWh depending on
+  variant and site conditions, reported as enough to power roughly
+  16,000-20,000+ households
+- Notable projects: Dogger Bank (UK), using an uprated 14 MW version;
+  earlier development traces back to the smaller Haliade 150-6MW model
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published product
+information and industry press coverage, prepared for a retrieval-augmented-
+generation technical demo. Reported figures vary slightly across sources
+depending on the specific power-rating variant referenced.

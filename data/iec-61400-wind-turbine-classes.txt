@@ -1,0 +1,40 @@
+IEC 61400-1 WIND TURBINE CLASSES — ENGINEERING REFERENCE (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+IEC 61400-1 is the primary international standard defining design
+requirements for wind turbines, including a wind turbine classification
+system based on reference wind speed and turbulence intensity. Manufacturers
+design and certify turbine models against one or more of these classes to
+indicate which site wind conditions the turbine is suitable for.
+
+WIND SPEED CLASSES
+- Class I: reference average wind speed of 10 m/s - suited to high-wind sites
+- Class II: reference average wind speed of 8.5 m/s - suited to moderate-wind
+  sites
+- Class III: reference average wind speed of 7.5 m/s - suited to low-wind
+  sites
+- Class S: a "special" class where the manufacturer defines custom site
+  conditions outside the standard I/II/III categories, subject to
+  project-specific certification
+
+TURBULENCE CATEGORIES
+Within each wind speed class, a turbulence category (commonly A, B, or C)
+further specifies the expected turbulence intensity at the site, with A
+representing higher turbulence and C representing lower turbulence. A
+turbine's full classification (e.g. "Class IIIA") therefore specifies both
+the expected average wind speed and turbulence intensity it has been
+designed and certified for.
+
+WHY IT MATTERS FOR LOAD ENGINEERING
+A turbine's IEC class directly constrains where it can be legally and safely
+deployed: installing a turbine rated for a lower wind class at a
+higher-wind-speed or higher-turbulence site can expose it to loads beyond
+its certified design basis. Load engineers use these classifications as a
+starting point for site suitability studies and for defining the design load
+cases required during certification.
+
+NOTE ON THIS DOCUMENT
+This is a general engineering reference summarizing standard, publicly
+documented wind turbine classification concepts from IEC 61400-1, prepared
+for a retrieval-augmented-generation technical demo. It is not a substitute
+for the full standard text.

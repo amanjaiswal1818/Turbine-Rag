@@ -1,0 +1,8 @@
+backend/.env
+backend/.index/
+backend/.index_docassistant/
+benchmark_reports/
+__pycache__/
+*.pyc
+venv/
+.venv/

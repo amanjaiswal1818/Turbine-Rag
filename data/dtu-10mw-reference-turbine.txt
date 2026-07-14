@@ -1,0 +1,50 @@
+DTU 10-MW REFERENCE WIND TURBINE — TECHNICAL SPECIFICATIONS (PUBLIC BENCHMARK TURBINE)
+Source: Bak, C. et al. (2013), "The DTU 10-MW Reference Wind Turbine", DTU Wind
+Energy, Technical University of Denmark, developed in the Light Rotor project
+together with Vestas. Along with the NREL 5MW and IEA 15MW turbines, this is
+one of the standard fully public reference designs used in wind engineering
+research, since manufacturers do not publish full internal load-calculation
+data sheets for their commercial models.
+
+GENERAL CONFIGURATION
+- Rated power: 10 MW
+- Rotor orientation / configuration: upwind, 3 blades
+- Control strategy: variable speed, collective pitch
+- Drivetrain: medium-speed, multiple-stage gearbox
+- Rotor diameter: 178.3 m
+- Hub diameter: 5.6 m
+- Hub height: 119 m
+
+WIND SPEED OPERATING ENVELOPE
+- Cut-in wind speed: 4 m/s
+- Rated wind speed: 11.4 m/s
+- Cut-out wind speed: 25 m/s
+
+ROTOR SPEED
+- Cut-in rotor speed: 6 rpm
+- Rated rotor speed: 9.6 rpm
+- Rated tip speed: 90 m/s
+
+GEOMETRY
+- Overhang: 7.07 m
+- Shaft tilt: 5 degrees
+- Rotor pre-cone: 2.5 degrees
+- Blade pre-bend: 3 m
+
+DESIGN CONTEXT
+The DTU 10MW reference turbine was designed by upscaling the earlier NREL 5MW
+reference turbine, targeting an IEC class 1A wind climate suitable for
+offshore siting. It has since become a standard baseline model for both
+fixed-bottom (e.g. monopile, jacket) and floating offshore wind turbine
+research, decoupled from any specific support structure so researchers can
+pair it with different foundation concepts.
+
+USAGE CONTEXT
+Commonly used with aeroelastic simulation tools including HAWC2 (developed by
+DTU) and OpenFAST, in comparative studies against other reference turbines
+such as the NREL 5MW and IEA 15MW designs.
+
+NOTE ON THIS DOCUMENT
+This is a paraphrased summary of specification values reported in the
+original DTU Wind Energy report and consistently cited across subsequent
+public engineering papers.

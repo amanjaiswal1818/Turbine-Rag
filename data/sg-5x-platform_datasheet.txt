@@ -1,0 +1,29 @@
+SIEMENS GAMESA SG 5.X PLATFORM — TECHNICAL OVERVIEW (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens Gamesa onshore platform brochures.
+
+PLATFORM MODELS
+- SG 5.0-132: onshore turbine in the 5.X platform family
+- SG 5.0-145: onshore turbine in the 5.X platform family, larger rotor variant
+- SG 6.6-155 and SG 6.6-170: higher-capacity onshore variants referenced in the
+  same 5.X/6.X platform family documentation
+
+DESIGN FOCUS
+- The 5.X platform is positioned for medium-to-high wind sites.
+- Primary design objective: reducing Levelized Cost of Energy (LCoE) through
+  larger rotors relative to rated power, improved control systems, and
+  structural modularity.
+- Platform documentation emphasizes flexible power ratings and adaptability of
+  the nacelle/rotor combination to different site wind classes.
+
+CONTEXT
+Siemens Gamesa's platform naming convention (e.g. "SG 5.0-132") indicates rated
+power in MW followed by rotor diameter in meters. This platform sits alongside
+older SWT-prefixed turbines (legacy Siemens naming, pre-merger with Gamesa) such
+as the SWT-3.6-120 and the D7 platform (SWT-6.0-154 / SWT-7.0-154, direct drive).
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly available marketing/technical
+brochure content, prepared for a retrieval-augmented-generation technical demo.
+Detailed numeric specs (exact power curves, tower heights, certified wind classes)
+are not publicly published for every model in this platform and are intentionally
+omitted here rather than estimated.

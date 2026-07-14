@@ -1,0 +1,50 @@
+OPENFAST — OPEN-SOURCE AERO-HYDRO-SERVO-ELASTIC SIMULATION TOOL (PUBLIC ANALOG DOCUMENTATION)
+Source: OpenFAST public documentation (openfast.readthedocs.io) and GitHub
+repository (OpenFAST/openfast), maintained by the National Renewable Energy
+Laboratory (NREL) with support from the US Department of Energy Wind Energy
+Technologies Office.
+
+WHAT IT IS
+OpenFAST is a multi-physics, multi-fidelity tool for simulating the coupled
+dynamic response of wind turbines. It acts as the framework ("glue code") that
+couples computational modules for:
+- Aerodynamics (module: AeroDyn)
+- Hydrodynamics, for offshore structures
+- Control and electrical system dynamics (servo)
+- Structural dynamics (elastic response)
+
+into a single coupled, nonlinear, time-domain simulation.
+
+SUPPORTED CONFIGURATIONS
+OpenFAST can simulate a range of wind turbine configurations, including:
+- Two- or three-blade horizontal-axis rotors
+- Pitch-regulated or stall-regulated control
+- Rigid or teetering hub
+- Upwind or downwind rotor orientation
+- Lattice or tubular tower structures
+- Onshore, or offshore on fixed-bottom or floating substructures
+
+AERODYN MODULE
+AeroDyn is the time-domain aerodynamics module coupled within OpenFAST, used to
+compute wind turbine aerodynamic loads. It can also run as a standalone tool to
+compute aerodynamic response uncoupled from the rest of the turbine model,
+though linearization (used for control-system design) is only available when
+coupled to the full OpenFAST solution.
+
+DEVELOPMENT AND VALIDATION
+OpenFAST is under active development, with a dev branch that is automatically
+built and regression-tested nightly, and results published through a public
+dashboard. It builds on the earlier FAST v8 code and is intended as a
+community-maintained model used across research laboratories, academia, and
+industry, with an emphasis on being well-tested and well-documented software.
+
+RELEVANCE AS A DOCUMENTATION ASSISTANT USE CASE
+Because OpenFAST is fully open-source and documented, its GitHub release notes
+and module documentation are a realistic public stand-in for the kind of
+internal aeroelastic-code documentation (module inputs, outputs, assumptions,
+known limitations) that an AI documentation assistant would need to summarize
+for an internal, proprietary code such as BHawC.
+
+NOTE ON THIS DOCUMENT
+This is a paraphrased summary of public OpenFAST documentation, prepared for a
+retrieval-augmented-generation technical demo.

@@ -1,0 +1,47 @@
+OFFSHORE WIND TURBINE SUBSTRUCTURE TYPES — ENGINEERING REFERENCE (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+Offshore wind turbines require a substructure connecting the tower to the
+seabed (or, for floating designs, to a floating platform). The choice of
+substructure depends primarily on water depth, seabed conditions, and
+installation logistics.
+
+FIXED-BOTTOM SUBSTRUCTURES (shallower water, typically up to ~50-60 m depth)
+- Monopile: a single large-diameter steel cylinder driven into the seabed.
+  The simplest and most widely deployed fixed-bottom substructure for
+  shallower sites, used with reference designs including the DTU 10MW and
+  IEA 15MW turbines in their fixed-bottom configurations.
+- Jacket: a lattice steel structure with multiple legs, similar in concept to
+  offshore oil-and-gas platforms. Used at greater depths or more challenging
+  seabed conditions than a monopile can economically support.
+- Gravity-base: a large concrete or steel base resting on the seabed under
+  its own weight, used at select shallow sites with suitable seabed bearing
+  capacity.
+
+FLOATING SUBSTRUCTURES (deeper water, where fixed-bottom becomes impractical
+or uneconomical)
+- Spar-buoy: a long, slender floating cylinder extending deep below the
+  waterline, stabilized by ballast low in the structure, anchored to the
+  seabed with mooring lines.
+- Semisubmersible: a floating platform with multiple buoyant columns
+  connected near the surface, offering shallower draft than a spar and
+  typically easier port assembly and tow-out.
+- Tension-leg platform (TLP): a floating platform held in place by
+  vertical, taut mooring tendons under high tension, minimizing platform
+  motion compared to spar or semisubmersible designs, at the cost of more
+  complex mooring and installation.
+
+RELEVANCE TO LOAD ENGINEERING
+Substructure choice significantly changes the dynamic loading environment a
+turbine experiences: floating substructures introduce additional low-
+frequency platform motions (surge, sway, heave, roll, pitch, yaw) that
+couple with turbine aerodynamic and structural loads in ways that fixed-
+bottom substructures do not. Aeroelastic simulation tools such as OpenFAST
+explicitly support both fixed-bottom and floating configurations, coupling
+turbine response with hydrodynamic and mooring-line models for floating
+cases.
+
+NOTE ON THIS DOCUMENT
+This is a general engineering reference summarizing standard, publicly
+documented offshore wind substructure concepts, prepared for a retrieval-
+augmented-generation technical demo.

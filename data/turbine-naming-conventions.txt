@@ -1,0 +1,49 @@
+WIND TURBINE MODEL NAMING CONVENTIONS ACROSS MANUFACTURERS — ENGINEERING REFERENCE (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+Wind turbine model names typically encode the rotor diameter and/or rated
+power directly, but the exact convention differs by manufacturer. This is a
+common point of confusion when comparing turbines across manufacturers.
+
+SIEMENS GAMESA
+- Legacy "SWT" naming (pre-2017 merger): e.g. "SWT-2.3-101" means 2.3 MW
+  rated power, 101 m rotor diameter.
+- Current "SG" naming (post-merger): e.g. "SG 3.4-132" means 3.4 MW rated
+  power, 132 m rotor diameter. The same convention applies to larger models
+  like "SG 14-222 DD", where "DD" denotes direct drive.
+
+VESTAS
+- "V" followed by rotor diameter, then rated power: e.g. "V236-15.0" means
+  236 m rotor diameter, 15.0 MW rated power - the reverse order from Siemens
+  Gamesa's convention, which is a common source of confusion when comparing
+  the two manufacturers' model numbers directly.
+
+NORDEX
+- "N" followed by rotor diameter, then a "/" and a power class designator:
+  e.g. "N163/5.X" means 163 m rotor diameter, in the "5.X" power class
+  (covering both the 5.80 MW and related variants).
+
+ENERCON
+- "E-" followed by rotor diameter, then a platform generation code: e.g.
+  "E-160 EP5" means 160 m rotor diameter, "EP5" platform generation. The
+  exact rated power (4.60, 5.50, or 5.56 MW in this corpus) depends on the
+  specific E1/E2/E3 variant within that platform generation, not on the
+  model name alone.
+
+GE
+- The "Haliade-X" name does not encode dimensions numerically at all;
+  rated power (12, 13, or 14 MW) is specified separately from the platform
+  name, and multiple power ratings can share identical physical dimensions.
+
+WHY THIS MATTERS FOR AI-ASSISTED DOCUMENT RETRIEVAL
+A retrieval system (or a person) unfamiliar with these conventions could
+misread a model number entirely - for example, assuming "V236" refers to a
+236 kW turbine, or that a larger number always means more rated power rather
+than a larger rotor. Getting naming conventions right is a prerequisite for
+correctly answering comparison questions across manufacturers.
+
+NOTE ON THIS DOCUMENT
+This is a general reference summarizing publicly observable manufacturer
+naming patterns, prepared for a retrieval-augmented-generation technical
+demo, cross-referencing the specific turbines already indexed in this
+corpus.

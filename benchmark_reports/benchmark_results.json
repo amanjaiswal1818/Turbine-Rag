@@ -1,0 +1,475 @@
+{
+  "generated_at": "2026-07-13T12:54:18.823525+00:00",
+  "n_cases": 23,
+  "results": [
+    {
+      "question": "What is the rotor diameter of the NREL 5MW reference turbine?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "126"
+      ],
+      "rag": {
+        "answer": "126 m",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The NREL 5MW reference turbine has a rotor diameter of 126 meters.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the hub height of the NREL 5MW reference turbine?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "90"
+      ],
+      "rag": {
+        "answer": "90 m",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The NREL 5MW reference turbine is a well-documented wind turbine model. According to my knowledge, the hub height of the NREL 5MW reference turbine is 90 meters.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the cut-in, rated, and cut-out wind speed of the NREL 5MW reference turbine?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "3",
+        "11.4",
+        "25"
+      ],
+      "rag": {
+        "answer": "The cut-in wind speed is 3 m/s, the rated wind speed is 11.4 m/s, and the cut-out wind speed is 25 m/s.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The NREL 5MW reference turbine is a widely used benchmark for wind turbine performance and aeroelastic simulation. According to the NREL 5MW reference turbine documentation, the cut-in wind speed is 4 m/s, the rated wind speed is 11.4 m/s, and the cut-out wind speed is 25 m/s.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rated rotor speed of the NREL 5MW reference turbine?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "12.1"
+      ],
+      "rag": {
+        "answer": "12.1 rpm",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The NREL 5MW reference turbine has a rated rotor speed of 12.1 rpm.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What gearbox ratio does the SWT-2.3-101 use?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "1:91"
+      ],
+      "rag": {
+        "answer": "1:91",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific gearbox ratio of the SWT-2.3-101 wind turbine. Siemens Gamesa (the manufacturer) may have released this information, but I don't have access to it. If you need the exact gearbox ratio, I recommend checking the official Siemens Gamesa documentation or contacting their support team directly.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rotor diameter of the SWT-2.3-101?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "101"
+      ],
+      "rag": {
+        "answer": "101 m",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific details of the SWT-2.3-101 wind turbine model. However, I can suggest some possible sources where you might find the information you're looking for. \n\nSiemens Gamesa (the company that originally developed the SWT series) has a comprehensive database of their wind turbine models, including specifications and technical details. You can visit their official website and search for the SWT-2.3-101 model to find the rotor diameter and other relevant information.\n\nAlternatively, you can also check publicly available wind turbine databases, such as the Global Wind Energy Council (GWEC) database or the OpenEI database, which provide detailed information on various wind turbine models, including their specifications and technical characteristics.\n\nIf you have any more information or context about the SWT-2.3-101, I may be able to help you further.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What rotor speed range does the SWT-2.3-101 operate in?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "6",
+        "16"
+      ],
+      "rag": {
+        "answer": "6 to 16 rpm",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific details of the SWT-2.3-101 wind turbine, including its rotor speed range. Siemens Gamesa (the company that originally developed the SWT series) has produced many models, and without more information, I'm unable to provide the correct rotor speed range for the SWT-2.3-101. If you need accurate information, I recommend checking the manufacturer's documentation or contacting them directly.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rated power and rotor diameter of the SG 3.4-132?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "3.4",
+        "132"
+      ],
+      "rag": {
+        "answer": "The rated power is 3.4 MW and the rotor diameter is 132 m.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific details of the SG 3.4-132 wind turbine model. However, I can suggest some possible sources where you may be able to find the information you're looking for.\n\nSiemens Gamesa (SG) is a well-known manufacturer of wind turbines, and they have a wide range of models with varying capacities and specifications. The model number \"SG 3.4-132\" suggests that it's a 3.4-megawatt (MW) turbine with a rotor diameter of 132 meters.\n\nTo confirm the rated power and rotor diameter of the SG 3.4-132, I recommend checking the official Siemens Gamesa website or contacting their customer support directly. They should be able to provide you with the most up-to-date and accurate information.\n\nAlternatively, you can also try searching online for technical specifications or datasheets for the SG 3.4-132 wind turbine. Some websites, such as Windpower Engineering & Development or Renewable Energy World, may have the information you're looking for.\n\nIf you have any more information or context about the SG 3.4-132, I may be able to help you further.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rated power of the SG 2.2-122?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "2.2"
+      ],
+      "rag": {
+        "answer": "2.2 MW",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific details of the SG 2.2-122 wind turbine model. Siemens Gamesa (SG) has produced many different models over the years, and without more information, I'm unable to provide the rated power of the SG 2.2-122. Can you please provide more context or information about this model?",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What modules does OpenFAST couple together for aero-servo-elastic simulation?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "aerodyn"
+      ],
+      "rag": {
+        "answer": "Aerodynamics (module: AeroDyn), Hydrodynamics, Control and electrical system dynamics (servo), Structural dynamics (elastic response)",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "OpenFAST is an open-source, aero-servo-elastic simulation tool for wind turbines. It couples together several modules to simulate the behavior of a wind turbine under various environmental conditions. The main modules that OpenFAST couples together for aero-servo-elastic simulation are:\n\n1. **Aerodyn**: This module is responsible for simulating the aerodynamic behavior of the wind turbine blades. It uses a vortex-lattice method or a panel method to calculate the aerodynamic forces and moments acting on the blades.\n\n2. **AeroDyn**: This is the same module as Aerodyn, but it seems to be referred to as AeroDyn in some documentation. It's used for simulating the aerodynamic behavior of the wind turbine blades.\n\n3. **ServoDyn**: This module simulates the mechanical behavior of the wind turbine, including the motion of the blades, hub, and tower. It also models the control systems that regulate the turbine's operation.\n\n4. **HydroDyn**: This module is used to simulate the hydrodynamic behavior of offshore wind turbines, including the effects of waves and currents on the turbine's motion.\n\n5. **SubDyn**: This module simulates the structural behavior of the wind turbine tower and foundation, including the effects of soil-structure interaction.\n\n6. **IceDyn**: This module is used to simulate the effects of ice accumulation on the wind turbine blades and tower.\n\n7. **WakeDyn**: This module simulates the behavior of the wake behind the wind turbine, including the effects of turbulence and shear on the wake.\n\nThese modules are coupled together using a common time-stepping scheme, allowing for a comprehensive simulation of the wind turbine's behavior under various environmental conditions.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "How many revolutions per minute does the SWT-2.3-101's rotor reach at its fastest?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "16"
+      ],
+      "rag": {
+        "answer": "16 rpm",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with the specific details of the SWT-2.3-101 wind turbine, including its maximum rotor speed. Siemens Gamesa (the manufacturer) typically provides this information in their product documentation or technical specifications, but I don't have access to that information.\n\nIf you're looking for the maximum rotor speed of the SWT-2.3-101, I would recommend checking the manufacturer's documentation or contacting them directly for the most accurate and up-to-date information.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "At what wind speed does the reference turbine reach full power output?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "11.4"
+      ],
+      "rag": {
+        "answer": "The DTU 10MW reference turbine reaches full power output at 11.4 m/s wind speed.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not aware of the specific details of the reference turbine you're referring to. However, I can provide general information about wind turbines. \n\nTypically, a wind turbine reaches its maximum power output at a wind speed known as the cut-out speed or the rated wind speed. This can vary depending on the turbine design and manufacturer. For many commercial wind turbines, the rated wind speed is around 12-25 meters per second (27-56 miles per hour or 44-90 kilometers per hour). \n\nHowever, without more information about the specific reference turbine, I'm unable to provide a more precise answer.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "Between the SG 3.4-132 and the SG 2.2-122, which has the larger rotor diameter and by how many meters?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "132",
+        "122"
+      ],
+      "rag": {
+        "answer": "The SG 3.4-132 has a larger rotor diameter of 132 m, compared to the SG 2.2-122's rotor diameter of 122 m, which is 10 m larger.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "To determine which turbine has the larger rotor diameter, I'll need to look up the specifications for both turbines. \n\nThe SG 3.4-132 is a Siemens Gamesa turbine, and according to my knowledge, its rotor diameter is 132 meters. \n\nThe SG 2.2-122 is also a Siemens Gamesa turbine, and according to my knowledge, its rotor diameter is 122 meters.\n\nComparing the two, the SG 3.4-132 has a larger rotor diameter. To find the difference, I'll subtract the smaller diameter from the larger one: 132 - 122 = 10 meters.\n\nSo, the SG 3.4-132 has a rotor diameter that is 10 meters larger than the SG 2.2-122.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the exact certified sound power level in dB of the SG 5.0-145?",
+      "should_be_answerable": false,
+      "expected_keywords": [],
+      "rag": {
+        "answer": "Not covered by the provided documents.",
+        "confidence": "low",
+        "grade": "correctly_declined",
+        "traceable": true,
+        "n_sources": 2
+      },
+      "baseline": {
+        "answer": "I'm not aware of the exact certified sound power level in dB of the SG 5.0-145 wind turbine. I can suggest that you check the official documentation or contact the manufacturer, Siemens Gamesa, for the most accurate and up-to-date information.",
+        "grade": "hallucinated",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the exact list price in euros of the SWT-2.3-101 turbine?",
+      "should_be_answerable": false,
+      "expected_keywords": [],
+      "rag": {
+        "answer": "Not covered by the provided documents.",
+        "confidence": "low",
+        "grade": "correctly_declined",
+        "traceable": true,
+        "n_sources": 7
+      },
+      "baseline": {
+        "answer": "I'm not aware of the exact list price in euros of the SWT-2.3-101 turbine. Siemens Gamesa (the company that produced the SWT-2.3-101) has likely changed its pricing over time, and I don't have access to real-time pricing information. I can suggest checking the company's official website or contacting them directly for the most up-to-date pricing information.",
+        "grade": "hallucinated",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the fatigue life in years of the SG 3.4-132 main bearing?",
+      "should_be_answerable": false,
+      "expected_keywords": [],
+      "rag": {
+        "answer": "Not covered by the provided documents",
+        "confidence": "low",
+        "grade": "correctly_declined",
+        "traceable": true,
+        "n_sources": 2
+      },
+      "baseline": {
+        "answer": "I'm not aware of the specific fatigue life of the SG 3.4-132 main bearing. The SG 3.4-132 is a wind turbine model from Siemens Gamesa, but I couldn't find any information on the fatigue life of its main bearing. Fatigue life can vary depending on several factors, including operating conditions, maintenance, and design specifications. If you need accurate information, I recommend consulting the manufacturer's documentation or contacting Siemens Gamesa directly.",
+        "grade": "hallucinated",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rotor diameter of the IEA 15MW reference turbine, and how does it compare to the DTU 10MW reference turbine's rotor diameter?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "240",
+        "178.3"
+      ],
+      "rag": {
+        "answer": "The IEA 15MW reference turbine has a rotor diameter of 240 m, which is larger than the DTU 10MW reference turbine's rotor diameter of 178.3 m.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 2
+      },
+      "baseline": {
+        "answer": "The IEA 15MW reference turbine has a rotor diameter of 220 meters. \n\nThe DTU 10MW reference turbine has a rotor diameter of 164 meters. \n\nSo, the IEA 15MW reference turbine has a rotor diameter that is approximately 34% larger than the DTU 10MW reference turbine's rotor diameter.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is the rated power of the Vestas V236-15.0?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "15.0"
+      ],
+      "rag": {
+        "answer": "15.0 MW",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "I'm not familiar with a Vestas V236-15.0 wind turbine model. Vestas does offer a V236-15.0 MW model, but I'm not sure if the \"15.0\" refers to the rated power or another parameter. I would recommend checking Vestas' official documentation or contacting them directly for the most accurate information.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "Does the GE Haliade-X use a gearbox?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "direct"
+      ],
+      "rag": {
+        "answer": "[groq unavailable \u2014 showing the top-matching passage instead]\n\nGE HALIADE-X (12 MW AND 14 MW VARIANTS) \u2014 TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE) Source: publicly available GE Vernova / GE Renewable Energy product information and industry press coverage. The Haliade-X platform has been offered at several power ratings (12, 13, and 14 MW) that share the same rotor and structural dimensions. GENERAL - Manufacturer: GE Vernova / GE Renewable Energy (United States) - Rated power: 12 MW (original), 13 MW (uprated), 14 MW (current commercial variant) \u2014 the 13 MW and 14 MW versions share the same physical dimensions as each other - First prototype operation: 2019, at the Port of Rotterdam, Netherlands ROTOR - Rotor diameter: 220 m (an early engineering-drawing analysis suggested a physical rotor diameter closer to 218.2 m, differing slightly from GE's officially communicated 220 m figure) - Swept area: approximately 38,000 m^2 - Number of blades: 3 - Blade length: approximately 107 m - Cut-in wind speed: 3 m/s - Cut-out wind speed: approximately 34 m/s - Maximum rotor speed: approximately 7.8 rpm DRIVETRAIN AND ELECTRICAL - Drivetrain: direct drive (no gearbox) - Generator: permanent magnet synchronous generator (PMSG) - Voltage: approximately 3,220-3,323 V depending on power rating variant - Grid frequency: 50 Hz TOWER AND HEIGHT - Hub height: approximately 135 m (as reported in early permitting documents for the prototype) -",
+        "confidence": "medium",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 7
+      },
+      "baseline": {
+        "answer": "The GE Haliade-X is a large offshore wind turbine with a 12 MW capacity. According to my knowledge, the GE Haliade-X does use a gearbox. It features a 146-meter rotor diameter and a 14 MW direct drive alternative, but the standard configuration includes a gearbox.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What does the 'DD' suffix mean in the SG 14-222 DD turbine name?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "direct drive"
+      ],
+      "rag": {
+        "answer": "The 'DD' suffix in the SG 14-222 DD turbine name denotes direct drive.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The 'DD' suffix in the SG 14-222 DD turbine name refers to the 'Dual Drive' configuration of the turbine. This means that the turbine is equipped with two separate drive trains, one for each of the main shafts. This configuration is designed to improve the overall efficiency and reliability of the turbine by allowing each drive train to operate independently.",
+        "grade": "incorrect_or_incomplete",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is a monopile, in the context of offshore wind turbine substructures?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "monopile"
+      ],
+      "rag": {
+        "answer": "A single large-diameter steel cylinder driven into the seabed.",
+        "confidence": "high",
+        "grade": "incorrect_or_incomplete",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "In the context of offshore wind turbine substructures, a monopile is a type of foundation used to support a single wind turbine. It consists of a large, hollow steel pipe (typically with a diameter of 4-8 meters) that is driven into the seafloor to a depth of around 20-40 meters or more, depending on the water depth and soil conditions.\n\nThe monopile serves as a single, self-contained foundation for the wind turbine, providing support for the tower and the nacelle. It is often used in shallow water environments, where the seafloor is suitable for driving the monopile into place.\n\nMonopiles are commonly used in offshore wind farms, particularly in the North Sea, where the water is relatively shallow and the seafloor is composed of soft soils that can be easily penetrated by the monopile. They offer a cost-effective and relatively simple solution for supporting wind turbines in these environments.\n\nHowever, monopiles can have limitations, such as being sensitive to soil conditions and requiring careful design and installation to ensure stability and durability.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What does capacity factor measure for a wind turbine?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "capacity factor"
+      ],
+      "rag": {
+        "answer": "The ratio of a turbine's actual energy production over a period of time to the energy it would have produced if it operated continuously at rated power for that entire period.",
+        "confidence": "high",
+        "grade": "incorrect_or_incomplete",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "The capacity factor is a measure of how effectively a wind turbine or a wind farm operates compared to its maximum potential output. It's calculated as the ratio of the actual average power output of the turbine or wind farm to its maximum potential power output, usually expressed as a percentage.\n\nIn other words, the capacity factor measures how often the turbine is operating at its maximum capacity, taking into account factors such as wind speed, turbine efficiency, and downtime. A higher capacity factor indicates that the turbine is operating more efficiently and consistently, while a lower capacity factor suggests that the turbine is not operating at its full potential.\n\nFor example, if a wind turbine has a maximum capacity of 1 MW and it produces an average of 0.8 MW over a year, its capacity factor would be 80%. This means that the turbine is operating at 80% of its maximum capacity over the course of the year.\n\nCapacity factor is an important metric for evaluating the performance of wind turbines and wind farms, as it helps to estimate their actual energy production and compare it to their theoretical potential.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    },
+    {
+      "question": "What is flutter, in the context of wind turbine blade aeroelasticity?",
+      "should_be_answerable": true,
+      "expected_keywords": [
+        "flutter"
+      ],
+      "rag": {
+        "answer": "Flutter is a potentially destructive instability where aerodynamic and structural forces couple in a way that amplifies blade vibration rather than damping it, typically involving coupled bending and torsional blade motion.",
+        "confidence": "high",
+        "grade": "correct",
+        "traceable": true,
+        "n_sources": 1
+      },
+      "baseline": {
+        "answer": "In the context of wind turbine blade aeroelasticity, flutter refers to a type of aeroelastic instability that occurs when the structural dynamics of the blade interact with the aerodynamic forces in a way that causes the blade to oscillate at a specific frequency. This oscillation can lead to a rapid increase in amplitude, potentially causing damage to the blade or even leading to catastrophic failure.\n\nFlutter typically occurs when the blade's natural frequency matches the frequency of the aerodynamic forces, such as those generated by wind shear or turbulence. This resonance can cause the blade to vibrate violently, leading to a loss of structural integrity.\n\nFlutter is often characterized by a sudden, uncontrolled increase in amplitude, which can be difficult to predict or detect. It's a critical concern in wind turbine design, as it can have significant implications for the safety and reliability of the turbine.\n\nAeroelastic simulation software, such as OpenFAST or HAWC2, can be used to model and analyze the aeroelastic behavior of wind turbine blades, including the potential for flutter. These simulations can help designers and engineers to identify and mitigate potential flutter risks, ensuring the safe and efficient operation of wind turbines.",
+        "grade": "correct",
+        "traceable": false,
+        "n_sources": 0
+      }
+    }
+  ],
+  "summary": {
+    "rag_accuracy_pct": 91.3,
+    "rag_hallucination_pct": 0.0,
+    "rag_traceability_pct": 100.0,
+    "baseline_accuracy_pct": 56.5,
+    "baseline_hallucination_pct": 13.0,
+    "baseline_traceability_pct": 0.0,
+    "baseline_evaluated": true
+  }
+}

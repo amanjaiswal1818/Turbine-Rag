@@ -1,0 +1,30 @@
+SIEMENS GAMESA ONSHORE MODELS — SG 3.4-132 AND SG 2.2-122 (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens Gamesa product pages and brochures.
+
+SG 3.4-132
+- Rated power: 3.4 MW
+- Rotor diameter: 132 m
+- Drivetrain type: geared
+- Positioning: added to the Siemens Gamesa portfolio for heavily constrained
+  sites requiring nominal power at or above 3 MW with optimized LCoE
+- Notable technology: "OptimaFlex" — a customizable product platform approach
+  combining flexible power ratings, site-specific towers, and optimized
+  balance-of-plant solutions, rather than a fixed off-the-shelf configuration
+- Optional aerodynamic add-on: a serrated trailing-edge blade attachment
+  intended to reduce sound power levels at the blade tip region
+
+SG 2.2-122
+- Rated power: 2.2 MW
+- Rotor diameter: 122 m
+- Positioning: optimized for low-wind, low-turbulence sites
+- Design intent: one of the higher capacity-factor options in the Siemens
+  Gamesa range for low-wind sites, aiming to maximize energy production at
+  reduced levelized cost of energy
+
+DRIVETRAIN TECHNOLOGY NOTE
+Both onshore designs referenced here use geared drivetrains, in contrast to the
+direct-drive D-platform turbines (e.g. SWT-6.0-154).
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published product-page
+content, prepared for a retrieval-augmented-generation technical demo.

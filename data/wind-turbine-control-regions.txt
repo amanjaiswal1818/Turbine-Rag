@@ -1,0 +1,51 @@
+WIND TURBINE OPERATIONAL CONTROL REGIONS — ENGINEERING REFERENCE (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+OVERVIEW
+Modern variable-speed, variable-pitch wind turbines operate across several
+distinct control regions between cut-in and cut-out wind speed, each using a
+different control strategy to manage power output, rotor speed, and loads.
+
+REGION 1 (BELOW CUT-IN)
+Below the cut-in wind speed, the turbine does not generate power. The rotor
+may be parked or allowed to idle freely, since the available wind energy is
+insufficient to overcome mechanical and electrical losses.
+
+REGION 2 (BELOW RATED WIND SPEED)
+Between cut-in and rated wind speed, the control objective is to maximize
+energy capture. The turbine typically holds blade pitch near its optimal
+angle and varies rotor speed to maintain an optimal tip-speed ratio, tracking
+the wind speed to keep the power coefficient near its maximum value.
+
+REGION 2.5 (TRANSITION REGION, WHERE APPLICABLE)
+Some turbine designs include an intermediate region where rotor speed
+approaches its mechanical or acoustic maximum before rated wind speed is
+reached. This is sometimes used deliberately to limit tip speed - and
+therefore aerodynamic noise - as the turbine approaches rated conditions,
+at some cost to energy capture compared to pure Region 2 operation.
+
+REGION 3 (ABOVE RATED WIND SPEED)
+Above rated wind speed, the turbine's objective shifts from maximizing
+energy capture to limiting power output to the generator's rated capacity.
+This is achieved primarily through active blade pitch control: blades pitch
+progressively toward feather as wind speed increases, shedding excess
+aerodynamic torque while holding electrical power output roughly constant.
+
+CUT-OUT
+Above the cut-out wind speed, the turbine is shut down (typically by pitching
+blades fully to feather and applying the mechanical brake) to protect the
+structure from extreme loads, and remains parked until wind speed drops back
+within the operating envelope.
+
+RELEVANCE TO LOAD ANALYSIS
+Control region transitions are significant sources of dynamic loading in
+aeroelastic simulation, since control actions (pitch rate changes, torque
+demand changes) introduce transient loads distinct from steady-state
+aerodynamic loading. Load case definitions in standards such as IEC 61400-1
+specifically require simulating turbine response across and between these
+regions, including at the boundaries (near-rated wind speed, near cut-out).
+
+NOTE ON THIS DOCUMENT
+This is a general engineering reference summarizing standard, publicly
+documented wind turbine control concepts, prepared for a retrieval-augmented-
+generation technical demo. It is not specific to any single manufacturer's
+turbine or proprietary control software.

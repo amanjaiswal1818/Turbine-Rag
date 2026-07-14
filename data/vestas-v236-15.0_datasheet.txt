@@ -1,0 +1,49 @@
+VESTAS V236-15.0 MW — TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Vestas product information and industry press
+coverage of the V236-15.0 MW offshore turbine.
+
+GENERAL
+- Manufacturer: Vestas Wind Systems A/S (Denmark)
+- Rated power: 15.0 MW
+- Platform: combines Vestas' EnVentus and 9 MW offshore platform technology
+- Market introduction: first announced February 2021; first prototype
+  electricity generation December 2022; reached full rated output April 2023
+
+ROTOR
+- Rotor diameter: 236 m
+- Swept area: approximately 43,742 m^2 (the largest in the industry at the
+  time of introduction)
+- Number of blades: 3
+- Blade length: approximately 115.5 m, manufactured at Vestas' Nakskov,
+  Denmark blade factory
+- Cut-in wind speed: 3 m/s
+- Cut-out wind speed: approximately 30-31 m/s (reported figures vary slightly
+  by source)
+
+DRIVETRAIN AND ELECTRICAL
+- Gearbox: planetary, 3 stages, supplied by ZF Wind Power
+- Generator: permanent magnet
+- Maximum generator speed: approximately 400 rpm
+- Voltage: approximately 784 V
+- Grid frequency: 50 Hz
+
+TOWER
+- Tower construction: steel tube
+- Total height: approximately 280 m (making it, at introduction, the tallest
+  wind turbine in the world)
+
+PERFORMANCE AND CONTEXT
+- Reported capacity factor: exceeding 60%, attributed largely to the long
+  115.5 m blades
+- Estimated annual energy production: approximately 80 GWh per turbine under
+  favorable conditions, reported as enough to power over 20,000 European
+  households
+- Test location: Osterild National Test Centre for large wind turbines,
+  Western Jutland, Denmark
+- Selected for projects including Atlantic Shores (New Jersey, US) and
+  Empire Wind 1/2 (New York, US)
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published product
+information and industry press coverage, prepared for a retrieval-augmented-
+generation technical demo.

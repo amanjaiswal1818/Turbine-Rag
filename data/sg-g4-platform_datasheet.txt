@@ -1,0 +1,24 @@
+SIEMENS GAMESA G4 PLATFORM — TECHNICAL OVERVIEW (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens Gamesa onshore platform brochures.
+
+PLATFORM OVERVIEW
+- Power range: 3.6 MW and 4.0 MW geared onshore turbines
+- Drivetrain: geared, in contrast to the direct-drive D-platform offshore
+  models
+- Positioning: mid-size onshore platform sitting between the smaller G2
+  platform (2.3 MW geared) and the larger 5.X platform models
+
+DESIGN FOCUS
+Geared onshore platforms like the G4 are typically positioned for sites
+requiring a balance of proven drivetrain technology, moderate tower height,
+and cost-optimized logistics compared to larger direct-drive offshore
+designs. Platform documentation for this class typically emphasizes ease of
+transport and installation at onshore sites with established road and crane
+infrastructure.
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly available brochure
+content, prepared for a retrieval-augmented-generation technical demo.
+Detailed numeric specs (exact rotor diameter, power curve) for this specific
+platform generation are not extensively published and are intentionally
+omitted here rather than estimated.

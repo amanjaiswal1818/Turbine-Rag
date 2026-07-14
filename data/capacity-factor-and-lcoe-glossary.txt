@@ -1,0 +1,38 @@
+CAPACITY FACTOR AND LEVELIZED COST OF ENERGY (LCOE) — ENGINEERING GLOSSARY (SAMPLE, GENERAL PUBLIC ENGINEERING KNOWLEDGE)
+
+CAPACITY FACTOR
+Capacity factor is the ratio of a turbine's actual energy production over a
+period of time to the energy it would have produced if it operated
+continuously at rated power for that entire period. It is typically
+expressed as a percentage. A higher capacity factor generally indicates a
+turbine is well-matched to its site's wind resource, or benefits from design
+features (such as a larger rotor relative to rated power) that allow it to
+capture more energy at moderate wind speeds. Reported capacity factors for
+modern large offshore turbines are commonly in the 45-60%+ range, notably
+higher than typical onshore capacity factors, due to steadier and stronger
+offshore wind resources.
+
+LEVELIZED COST OF ENERGY (LCOE)
+LCOE expresses the average cost of generating one unit of electricity (e.g.
+per MWh) over a project's lifetime, accounting for all capital costs
+(turbines, foundations, installation, grid connection), operating and
+maintenance costs, financing costs, and expected energy production, divided
+across the total energy the project is expected to generate over its
+lifetime. LCOE is widely used as a standardized way to compare the economic
+competitiveness of different generation technologies or different turbine
+platforms against each other, independent of financing structure.
+
+WHY LARGER ROTORS AND TALLER TOWERS REDUCE LCOE
+Manufacturer platform documentation frequently cites "reducing LCOE" as a
+core design objective, typically achieved by increasing rotor diameter
+relative to rated power (capturing more energy at a given wind speed without
+proportionally increasing generator and drivetrain cost) and by using taller
+towers to access stronger, steadier wind resource higher above the ground or
+sea surface. This is part of why platform families such as Siemens Gamesa's
+5.X or Vestas' EnVentus-derived designs emphasize larger rotors as a
+headline feature rather than purely higher rated power.
+
+NOTE ON THIS DOCUMENT
+This is a general engineering/economics glossary summarizing standard,
+publicly documented wind energy terminology, prepared for a retrieval-
+augmented-generation technical demo.

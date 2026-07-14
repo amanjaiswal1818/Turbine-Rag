@@ -1,0 +1,46 @@
+IEA WIND 15-MW OFFSHORE REFERENCE WIND TURBINE — TECHNICAL SPECIFICATIONS (PUBLIC BENCHMARK TURBINE)
+Source: Gaertner, E. et al. (2020), "IEA Wind TCP Task 37: Definition of the IEA
+15-Megawatt Offshore Reference Wind Turbine", a joint effort between NREL (US
+Department of Energy) and DTU Wind Energy (EU H2020 program), under IEA Wind
+Task 37. Like the NREL 5MW turbine, this is a fully public reference design
+used across the research community, not a commercial product.
+
+GENERAL CONFIGURATION
+- Rated power: 15 MW
+- Class: IB, direct-drive
+- Rotor orientation: upwind, 3 blades
+- Rotor diameter: 240 m
+- Hub height: 150 m
+- Blade length: approximately 117 m
+- Blade mass: approximately 65 metric tons per blade
+- Maximum tip speed: approximately 95 m/s
+- Power coefficient (Cp): approximately 0.489
+- Generator design efficiency: approximately 96.5%
+
+SUPPORT STRUCTURE (fixed-bottom variant described in the primary report)
+- Support structure: fixed-bottom monopile
+- Tower base placed approximately 15 m above still water level
+- Flexible tower length: approximately 129.5 m
+- Tower diameter: approximately 10 m at the base, tapering to approximately 6.5 m
+  at the tower top
+- A separate report describes a semisubmersible floating support structure
+  developed in collaboration with the University of Maine (UMaine)
+
+DESIGN CONTEXT
+This turbine was designed to fill the gap between the current generation of
+commercial offshore turbines (such as the GE Haliade-X, at the time around
+12-14 MW) and future designs beyond 20 MW, continuing the same growth trend
+with a similar direct-drive configuration and specific power rating. The DTU
+FFA-W3 series airfoils were used for the blade design due to their publicly
+available polars and geometries, consistent with the goal of a fully open,
+reproducible reference design.
+
+USAGE CONTEXT
+Widely used as a standard validation case in aeroelastic simulation research,
+including with the open-source OpenFAST tool, in the same role that the NREL
+5MW turbine has historically played for smaller-scale studies.
+
+NOTE ON THIS DOCUMENT
+This is a paraphrased summary of specification values reported in the
+original IEA Wind Task 37 report and consistently cited across subsequent
+public engineering papers.

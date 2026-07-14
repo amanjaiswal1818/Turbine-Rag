@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Turbine Technical Assistant</title>
+<style>
+  :root{
+    --bg: #F5F7F8;
+    --surface: #FFFFFF;
+    --ink: #1B2430;
+    --ink-soft: #5B6B7A;
+    --line: #DCE2E7;
+    --grid-line: rgba(27,36,48,0.035);
+    --accent: #2B6E71;
+    --accent-soft: #E4EEEE;
+    --stamp: #B4631F;
+    --stamp-soft: #FBEEE2;
+    --danger: #B3432F;
+    --danger-soft: #FBEAE6;
+    --radius: 3px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+    --display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 56px 1fr;
+    height: 100vh;
+  }
+
+  /* ---------- Header / instrument strip ---------- */
+  .header {
+    grid-column: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-mark {
+    width: 22px; height: 22px; color: var(--accent); flex-shrink: 0;
+  }
+  .brand-name {
+    font-weight: 700; letter-spacing: 0.02em; font-size: 15px;
+  }
+  .brand-sub {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .hud {
+    display: flex; gap: 18px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft);
+  }
+  .hud b { color: var(--ink); font-weight: 600; }
+  .hud-dot { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:5px; position:relative; top:-1px; }
+  .dot-ok { background:#3E8E5A; }
+  .dot-bad { background: var(--danger); }
+  .dot-pending { background:#C7A23A; }
+
+  /* ---------- Left rail: document index ---------- */
+  .rail {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 18px 0;
+    overflow-y: auto;
+  }
+  .rail-title {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft);
+    padding: 0 18px 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px;
+  }
+  .doc-item {
+    padding: 9px 18px; font-size: 12.5px; color: var(--ink);
+    border-left: 2px solid transparent;
+    cursor: default;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .doc-item:hover { background: var(--bg); border-left-color: var(--accent); }
+  .doc-empty {
+    padding: 12px 18px; font-size: 12px; color: var(--ink-soft); font-style: italic;
+  }
+  .rail-footer {
+    margin-top: 14px; padding: 12px 18px 0; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-soft); line-height: 1.5;
+  }
+
+  /* ---------- Chat pane ---------- */
+  .chat-pane {
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .messages {
+    flex: 1; overflow-y: auto; padding: 24px 28px;
+    display: flex; flex-direction: column; gap: 18px;
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .welcome {
+    max-width: 560px; margin: 40px auto; text-align: left;
+  }
+  .welcome h1 {
+    font-family: var(--display); font-weight: 400; font-size: 24px;
+    margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .welcome p {
+    color: var(--ink-soft); font-size: 13.5px; line-height: 1.6; margin: 0 0 14px;
+  }
+  .suggestion {
+    display: inline-block; margin: 4px 6px 0 0; padding: 7px 12px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    font-size: 12.5px; color: var(--accent); cursor: pointer; background: var(--surface);
+  }
+  .suggestion:hover { background: var(--accent-soft); }
+
+  .msg { max-width: 720px; }
+  .msg.user { align-self: flex-end; }
+  .msg.assistant { align-self: flex-start; }
+
+  .bubble-user {
+    background: var(--ink); color: #fff;
+    padding: 10px 14px; border-radius: var(--radius);
+    font-size: 14px; line-height: 1.5;
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card-answer {
+    font-size: 14px; line-height: 1.65; white-space: pre-wrap;
+  }
+  .confidence-row {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px;
+    color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .confidence-badge {
+    font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 2px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .conf-high { background: #E6F1E9; color: #2E6B41; }
+  .conf-medium { background: #FBF2DE; color: #8A6A1E; }
+  .conf-low { background: var(--danger-soft); color: var(--danger); }
+
+  .sources-label {
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 8px;
+  }
+  .stamps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stamp {
+    font-family: var(--mono); font-size: 11px; color: var(--stamp);
+    border: 1px solid var(--stamp); border-radius: 2px;
+    padding: 4px 8px; cursor: pointer; background: var(--stamp-soft);
+    line-height: 1.3;
+  }
+  .stamp:hover { background: var(--stamp); color: #fff; }
+  .stamp-detail {
+    display: none; margin-top: 8px; padding: 10px 12px;
+    background: var(--bg); border-left: 2px solid var(--stamp);
+    font-size: 12px; color: var(--ink-soft); line-height: 1.5;
+  }
+  .stamp-detail.open { display: block; }
+
+  .error-card {
+    border-color: var(--danger); background: var(--danger-soft); color: var(--danger);
+    font-size: 13px; line-height: 1.5;
+  }
+
+  .thinking {
+    display: flex; gap: 5px; align-items: center; padding: 4px 0;
+  }
+  .thinking span {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--ink-soft);
+    animation: pulse 1.1s infinite ease-in-out;
+  }
+  .thinking span:nth-child(2) { animation-delay: 0.15s; }
+  .thinking span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes pulse { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+
+  /* ---------- Input bar ---------- */
+  .input-bar {
+    border-top: 1px solid var(--line); background: var(--surface);
+    padding: 14px 28px; display: flex; gap: 10px;
+  }
+  .input-bar input {
+    flex: 1; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 11px 14px; font-size: 14px; font-family: var(--sans); color: var(--ink);
+    background: var(--bg);
+  }
+  .input-bar input:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface);
+  }
+  .input-bar button {
+    border: none; background: var(--accent); color: #fff; font-weight: 600;
+    padding: 0 20px; border-radius: var(--radius); cursor: pointer; font-size: 13.5px;
+    letter-spacing: 0.01em;
+  }
+  .input-bar button:disabled { background: var(--ink-soft); cursor: not-allowed; }
+  .input-bar button:focus-visible, .suggestion:focus-visible, .stamp:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: 56px auto 1fr; }
+    .rail { display: none; }
+    .hud { display: none; }
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabbar {
+    display: flex; gap: 2px; padding: 10px 28px 0;
+    border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .tab {
+    border: none; background: none; cursor: pointer;
+    font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    padding: 9px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .view-container { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .view { flex: 1; min-height: 0; display: none; flex-direction: column; }
+  .view.active { display: flex; }
+
+  /* ---------- Panel (doc-assistant / benchmark) shared layout ---------- */
+  .panel-scroll {
+    flex: 1; overflow-y: auto; padding: 24px 28px;
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .panel-intro { max-width: 640px; margin-bottom: 20px; }
+  .panel-intro h1 {
+    font-family: var(--display); font-weight: 400; font-size: 23px;
+    margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .panel-intro p { color: var(--ink-soft); font-size: 13.5px; line-height: 1.6; margin: 0; }
+
+  .topic-form { display: flex; gap: 10px; max-width: 640px; margin-bottom: 20px; }
+  .topic-form input {
+    flex: 1; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 13px; font-size: 13.5px; font-family: var(--sans); background: var(--bg);
+  }
+  .topic-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+  .topic-form button {
+    border: none; background: var(--accent); color: #fff; font-weight: 600;
+    padding: 0 18px; border-radius: var(--radius); cursor: pointer; font-size: 13px;
+  }
+  .topic-form button:disabled { background: var(--ink-soft); cursor: not-allowed; }
+
+  .doc-card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .doc-section-label {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-soft); margin: 14px 0 6px;
+  }
+  .doc-section-label:first-of-type { margin-top: 0; }
+  .doc-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; }
+  .doc-empty-note { font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
+
+  /* ---------- Benchmark table ---------- */
+  .bench-summary-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 720px; margin-bottom: 22px;
+  }
+  .bench-stat {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface);
+  }
+  .bench-stat-label {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .bench-stat-row { display: flex; justify-content: space-between; font-size: 13px; margin-top: 4px; }
+  .bench-stat-value { font-weight: 700; font-family: var(--mono); }
+  .bench-case {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px;
+    background: var(--surface); max-width: 760px;
+  }
+  .bench-case-q { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+  .bench-row { display: flex; gap: 8px; align-items: baseline; font-size: 12px; margin-top: 6px; }
+  .bench-tag {
+    font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 2px; text-transform: uppercase;
+  }
+  .tag-correct, .tag-correctly_declined { background: #E6F1E9; color: #2E6B41; }
+  .tag-incorrect_or_incomplete, .tag-hallucinated { background: var(--danger-soft); color: var(--danger); }
+  .tag-skipped { background: var(--bg); color: var(--ink-soft); }
+  .bench-answer-preview { color: var(--ink-soft); font-size: 12px; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+          <g fill="currentColor">
+            <path d="M12 12 C 12 8.2, 10 4.4, 7.2 2.4 C 6.4 6.6, 7.6 10.2, 12 12 Z"/>
+            <path d="M12 12 C 12 8.2, 10 4.4, 7.2 2.4 C 6.4 6.6, 7.6 10.2, 12 12 Z" transform="rotate(120 12 12)"/>
+            <path d="M12 12 C 12 8.2, 10 4.4, 7.2 2.4 C 6.4 6.6, 7.6 10.2, 12 12 Z" transform="rotate(240 12 12)"/>
+            <circle cx="12" cy="12" r="1.6"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand-name">Turbine Technical Assistant</span>
+      <span class="brand-sub">RAG demo · public data</span>
+    </div>
+    <div class="hud" id="hud">
+      <span><span class="hud-dot dot-pending"></span>connecting…</span>
+    </div>
+  </header>
+
+  <aside class="rail">
+    <div class="rail-title" id="railTitle">Indexed documents</div>
+    <div id="docList"><div class="doc-empty">Loading…</div></div>
+    <div class="rail-footer" id="railFooter">
+      Built on publicly available turbine data sheets and the NREL 5MW
+      reference turbine specification, as a stand-in for proprietary
+      internal documentation.
+    </div>
+  </aside>
+
+  <main class="chat-pane">
+    <div class="tabbar">
+      <button class="tab active" data-view="chat">Chat</button>
+      <button class="tab" data-view="docassistant">Doc Assistant</button>
+      <button class="tab" data-view="benchmark">Benchmark</button>
+    </div>
+    <div class="view-container">
+
+      <div class="view active" id="view-chat">
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome">
+            <h1>Ask a technical question</h1>
+            <p>Answers are generated only from the indexed documents shown on the
+               left, with every claim traceable to a source passage. Try one of
+               these, or ask your own.</p>
+            <span class="suggestion" data-q="What is the rotor diameter and hub height of the NREL 5MW reference turbine?">Rotor diameter &amp; hub height?</span>
+            <span class="suggestion" data-q="What gearbox ratio and gearbox type does the SWT-2.3-101 use?">SWT-2.3-101 gearbox?</span>
+            <span class="suggestion" data-q="What modules does OpenFAST couple together for aeroelastic simulation?">What is OpenFAST?</span>
+            <span class="suggestion" data-q="What is the cut-in, rated, and cut-out wind speed of the reference turbine?">Wind speed envelope?</span>
+          </div>
+        </div>
+        <form class="input-bar" id="form">
+          <input id="question" type="text" placeholder="Ask about turbine specs, gearboxes, control strategy…" autocomplete="off" />
+          <button type="submit" id="sendBtn">Ask</button>
+        </form>
+      </div>
+
+      <div class="view" id="view-docassistant">
+        <div class="panel-scroll">
+          <div class="panel-intro">
+            <h1>Documentation assistant</h1>
+            <p>PoC 2 — mirrors the posting's ask to turn release notes and module source
+               documentation into structured, reviewable docs. Indexed here on OpenFAST's real
+               public documentation, as a public stand-in for BHawC.</p>
+          </div>
+          <form class="topic-form" id="docForm">
+            <input id="docTopic" type="text" placeholder="e.g. AeroDyn, ElastoDyn, changes in OpenFAST v5.0.0…" autocomplete="off" />
+            <button type="submit" id="docSendBtn">Generate</button>
+          </form>
+          <div id="docResults"></div>
+        </div>
+      </div>
+
+      <div class="view" id="view-benchmark">
+        <div class="panel-scroll">
+          <div class="panel-intro">
+            <h1>Benchmark: RAG vs. no-retrieval baseline</h1>
+            <p>Compares retrieval-grounded answers against the same model asked with no document
+               access, on a fixed question set — measuring accuracy, hallucination rate, and
+               traceability. This is what the posting's benchmarking-report deliverable asks for.</p>
+          </div>
+          <div id="benchmarkContent">
+            <p class="doc-empty-note">Loading…</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+const API_BASE = window.TURBINE_API_BASE || "http://localhost:8000";
+
+const hud = document.getElementById("hud");
+const docList = document.getElementById("docList");
+const railTitle = document.getElementById("railTitle");
+const railFooter = document.getElementById("railFooter");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const form = document.getElementById("form");
+const input = document.getElementById("question");
+const sendBtn = document.getElementById("sendBtn");
+
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+async function loadHealth(){
+  railTitle.textContent = "Indexed documents";
+  railFooter.textContent = "Built on publicly available turbine data sheets and the NREL 5MW reference turbine specification, as a stand-in for proprietary internal documentation.";
+  try{
+    const res = await fetch(`${API_BASE}/health`);
+    if(!res.ok) throw new Error(`status ${res.status}`);
+    const data = await res.json();
+    if(data.index_ready){
+      hud.innerHTML = `
+        <span><span class="hud-dot dot-ok"></span><b>${data.n_chunks}</b> chunks indexed</span>
+        <span>embedding: <b>${escapeHtml(data.embedding_backend)}</b></span>`;
+      docList.innerHTML = data.source_files.length
+        ? data.source_files.map(f => `<div class="doc-item">${escapeHtml(f)}</div>`).join("")
+        : `<div class="doc-empty">No documents indexed yet.</div>`;
+    } else {
+      hud.innerHTML = `<span><span class="hud-dot dot-bad"></span>index not built — POST /ingest</span>`;
+      docList.innerHTML = `<div class="doc-empty">Index not built yet. Run POST /ingest on the backend.</div>`;
+    }
+  }catch(err){
+    hud.innerHTML = `<span><span class="hud-dot dot-bad"></span>backend unreachable</span>`;
+    docList.innerHTML = `<div class="doc-empty">Can't reach the backend at ${escapeHtml(API_BASE)}. Is uvicorn running?</div>`;
+  }
+}
+
+async function loadDocAssistantRail(){
+  railTitle.textContent = "Indexed documentation";
+  railFooter.textContent = "Real public OpenFAST module docs and API change notes, indexed as a stand-in for proprietary BHawC release notes.";
+  try{
+    const res = await fetch(`${API_BASE}/docassistant/health`);
+    if(!res.ok) throw new Error(`status ${res.status}`);
+    const data = await res.json();
+    if(data.index_ready){
+      hud.innerHTML = `
+        <span><span class="hud-dot dot-ok"></span><b>${data.n_chunks}</b> chunks indexed</span>`;
+      docList.innerHTML = data.source_files.length
+        ? data.source_files.map(f => `<div class="doc-item">${escapeHtml(f)}</div>`).join("")
+        : `<div class="doc-empty">No documents indexed yet.</div>`;
+    } else {
+      hud.innerHTML = `<span><span class="hud-dot dot-bad"></span>index not built</span>`;
+      docList.innerHTML = `<div class="doc-empty">Doc-assistant index not built yet. Run POST /docassistant/ingest.</div>`;
+    }
+  }catch(err){
+    hud.innerHTML = `<span><span class="hud-dot dot-bad"></span>backend unreachable</span>`;
+    docList.innerHTML = `<div class="doc-empty">Can't reach the backend at ${escapeHtml(API_BASE)}.</div>`;
+  }
+}
+
+async function loadBenchmarkRail(){
+  railTitle.textContent = "About this benchmark";
+  railFooter.textContent = "Re-run python benchmark.py any time the documents, model, or prompt change — repeatability is the point, not a one-time score.";
+  let caseCountLabel = "fixed test questions";
+  try{
+    const res = await fetch(`${API_BASE}/benchmark`);
+    if(res.ok){
+      const data = await res.json();
+      caseCountLabel = `${data.n_cases} fixed test questions`;
+    }
+  }catch(err){ /* fall through to generic label below */ }
+  docList.innerHTML = `
+    <div class="doc-item" style="cursor:default;">${escapeHtml(caseCountLabel)}</div>
+    <div class="doc-item" style="cursor:default;">RAG vs. no-retrieval baseline</div>
+    <div class="doc-item" style="cursor:default;">Graded: accuracy, hallucination, traceability</div>
+  `;
+}
+
+function addUserMessage(text){
+  const div = document.createElement("div");
+  div.className = "msg user";
+  div.innerHTML = `<div class="bubble-user">${escapeHtml(text)}</div>`;
+  messages.appendChild(div);
+  return div;
+}
+
+function addThinking(){
+  const div = document.createElement("div");
+  div.className = "msg assistant";
+  div.id = "thinkingMsg";
+  div.innerHTML = `<div class="card"><div class="thinking"><span></span><span></span><span></span></div></div>`;
+  messages.appendChild(div);
+  return div;
+}
+
+function confidenceClass(level){
+  if(level === "high") return "conf-high";
+  if(level === "low") return "conf-low";
+  return "conf-medium";
+}
+
+function addAssistantMessage(data){
+  const div = document.createElement("div");
+  div.className = "msg assistant";
+
+  const stampsHtml = (data.sources || []).map((s, i) => `
+    <span class="stamp" tabindex="0" data-idx="${i}">
+      ${escapeHtml(s.source_file)}${s.page ? " · p" + s.page : ""} · ${(s.relevance*100).toFixed(0)}%
+    </span>`).join("");
+
+  const detailsHtml = (data.sources || []).map((s, i) => `
+    <div class="stamp-detail" id="detail-${div.dataset.uid}-${i}">
+      <strong>${escapeHtml(s.chunk_id)}</strong><br/>${escapeHtml(s.snippet)}
+    </div>`).join("");
+
+  div.dataset.uid = Math.random().toString(36).slice(2);
+
+  div.innerHTML = `
+    <div class="card">
+      <div class="card-answer">${escapeHtml(data.answer)}</div>
+      <div class="confidence-row">
+        <span class="confidence-badge ${confidenceClass(data.confidence)}">${escapeHtml(data.confidence)} confidence</span>
+        <span>· ${data.latency_ms} ms</span>
+      </div>
+      ${data.sources && data.sources.length ? `
+        <div class="sources-label">Sources</div>
+        <div class="stamps">${stampsHtml}</div>
+        ${detailsHtml}
+      ` : ""}
+    </div>`;
+  messages.appendChild(div);
+
+  div.querySelectorAll(".stamp").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = el.dataset.idx;
+      const detail = div.querySelector(`#detail-${div.dataset.uid}-${idx}`);
+      detail.classList.toggle("open");
+    });
+    el.addEventListener("keypress", (e) => { if(e.key === "Enter") el.click(); });
+  });
+}
+
+function addErrorMessage(text){
+  const div = document.createElement("div");
+  div.className = "msg assistant";
+  div.innerHTML = `<div class="card error-card">${escapeHtml(text)}</div>`;
+  messages.appendChild(div);
+}
+
+async function askQuestion(question){
+  welcome.style.display = "none";
+  addUserMessage(question);
+  const thinkingEl = addThinking();
+  messages.scrollTop = messages.scrollHeight;
+  sendBtn.disabled = true;
+
+  try{
+    const res = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question })
+    });
+    thinkingEl.remove();
+    if(!res.ok){
+      const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }));
+      addErrorMessage(err.detail || "The backend returned an error.");
+    } else {
+      const data = await res.json();
+      addAssistantMessage(data);
+    }
+  }catch(err){
+    thinkingEl.remove();
+    addErrorMessage(`Couldn't reach the backend at ${API_BASE}. Make sure uvicorn is running on port 8000.`);
+  }finally{
+    sendBtn.disabled = false;
+    messages.scrollTop = messages.scrollHeight;
+  }
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = "";
+  askQuestion(q);
+});
+
+document.querySelectorAll(".suggestion").forEach(el => {
+  el.addEventListener("click", () => askQuestion(el.dataset.q));
+});
+
+// ---------------- Tabs ----------------
+const tabs = document.querySelectorAll(".tab");
+const views = { chat: document.getElementById("view-chat"), docassistant: document.getElementById("view-docassistant"), benchmark: document.getElementById("view-benchmark") };
+// (no gate needed — loadBenchmark() is a cheap local file read, always refreshed on tab click)
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    Object.values(views).forEach(v => v.classList.remove("active"));
+    views[tab.dataset.view].classList.add("active");
+    if(tab.dataset.view === "chat"){
+      loadHealth();
+    } else if(tab.dataset.view === "docassistant"){
+      loadDocAssistantRail();
+    } else if(tab.dataset.view === "benchmark"){
+      loadBenchmarkRail();
+      loadBenchmark();
+    }
+  });
+});
+
+// ---------------- Doc assistant (PoC 2) ----------------
+const docForm = document.getElementById("docForm");
+const docTopic = document.getElementById("docTopic");
+const docSendBtn = document.getElementById("docSendBtn");
+const docResults = document.getElementById("docResults");
+
+function renderDocList(items){
+  if(!items || !items.length) return `<p class="doc-empty-note">Not covered in the indexed source material.</p>`;
+  return `<ul class="doc-list">${items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
+}
+
+async function generateDoc(topic){
+  docSendBtn.disabled = true;
+  docResults.innerHTML = `<div class="card"><div class="thinking"><span></span><span></span><span></span></div></div>`;
+  try{
+    const res = await fetch(`${API_BASE}/docassistant/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic })
+    });
+    if(!res.ok){
+      const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }));
+      docResults.innerHTML = `<div class="card error-card">${escapeHtml(err.detail || "The backend returned an error.")}</div>`;
+      return;
+    }
+    const data = await res.json();
+    const stampsHtml = (data.sources || []).map(s => `
+      <span class="stamp">${escapeHtml(s.source_file)}${s.page ? " · p" + s.page : ""} · ${(s.relevance*100).toFixed(0)}%</span>
+    `).join("");
+    docResults.innerHTML = `
+      <div class="card">
+        <div class="doc-card-title">${escapeHtml(data.title)}</div>
+        <div class="card-answer">${escapeHtml(data.purpose)}</div>
+        <div class="doc-section-label">Key capabilities</div>
+        ${renderDocList(data.key_capabilities)}
+        <div class="doc-section-label">Recent changes</div>
+        ${renderDocList(data.recent_changes)}
+        <div class="doc-section-label">Known limitations</div>
+        ${renderDocList(data.known_limitations)}
+        <div class="confidence-row">· ${data.latency_ms} ms</div>
+        ${data.sources && data.sources.length ? `<div class="sources-label">Sources</div><div class="stamps">${stampsHtml}</div>` : ""}
+      </div>`;
+  }catch(err){
+    docResults.innerHTML = `<div class="card error-card">Couldn't reach the backend at ${escapeHtml(API_BASE)}.</div>`;
+  }finally{
+    docSendBtn.disabled = false;
+  }
+}
+
+docForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = docTopic.value.trim();
+  if(!t) return;
+  generateDoc(t);
+});
+
+// ---------------- Benchmark ----------------
+const benchmarkContent = document.getElementById("benchmarkContent");
+
+function benchTagClass(grade){ return `bench-tag tag-${grade}`; }
+
+async function loadBenchmark(){
+  try{
+    const res = await fetch(`${API_BASE}/benchmark`);
+    if(res.status === 404){
+      benchmarkContent.innerHTML = `<div class="card">
+        <p>No benchmark report yet. Run this once in <code>backend/</code>, then reload this tab:</p>
+        <pre style="background:var(--bg); padding:10px; border-radius:3px; font-family:var(--mono); font-size:12px;">python benchmark.py</pre>
+      </div>`;
+      return;
+    }
+    if(!res.ok){
+      benchmarkContent.innerHTML = `<div class="card error-card">Couldn't load the benchmark report (HTTP ${res.status}).</div>`;
+      return;
+    }
+    const data = await res.json();
+    const s = data.summary;
+    benchmarkContent.innerHTML = `
+      <div class="bench-summary-grid">
+        <div class="bench-stat">
+          <div class="bench-stat-label">Accuracy</div>
+          <div class="bench-stat-row"><span>RAG</span><span class="bench-stat-value">${s.rag_accuracy_pct}%</span></div>
+          <div class="bench-stat-row"><span>Baseline</span><span class="bench-stat-value">${s.baseline_accuracy_pct}%</span></div>
+        </div>
+        <div class="bench-stat">
+          <div class="bench-stat-label">Hallucination rate</div>
+          <div class="bench-stat-row"><span>RAG</span><span class="bench-stat-value">${s.rag_hallucination_pct}%</span></div>
+          <div class="bench-stat-row"><span>Baseline</span><span class="bench-stat-value">${s.baseline_hallucination_pct}%</span></div>
+        </div>
+        <div class="bench-stat">
+          <div class="bench-stat-label">Traceability</div>
+          <div class="bench-stat-row"><span>RAG</span><span class="bench-stat-value">${s.rag_traceability_pct}%</span></div>
+          <div class="bench-stat-row"><span>Baseline</span><span class="bench-stat-value">0%</span></div>
+        </div>
+      </div>
+      ${!s.baseline_evaluated ? `<p class="doc-empty-note">Baseline was skipped (LLM_PROVIDER=mock). Set a real provider and re-run for a live comparison.</p>` : ""}
+      <div class="doc-section-label">Per-question results</div>
+      ${data.results.map(r => `
+        <div class="bench-case">
+          <div class="bench-case-q">${escapeHtml(r.question)}</div>
+          <div class="bench-row">
+            <span class="${benchTagClass(r.rag.grade)}">RAG: ${escapeHtml(r.rag.grade.replace(/_/g," "))}</span>
+            <span>traceable: ${r.rag.traceable ? "yes" : "no"}</span>
+          </div>
+          <div class="bench-answer-preview">${escapeHtml((r.rag.answer||"").slice(0,160))}…</div>
+          <div class="bench-row" style="margin-top:10px;">
+            <span class="${benchTagClass(r.baseline.grade)}">Baseline: ${escapeHtml(r.baseline.grade.replace(/_/g," "))}</span>
+          </div>
+          <div class="bench-answer-preview">${escapeHtml((r.baseline.answer||"").slice(0,160))}…</div>
+        </div>
+      `).join("")}
+    `;
+  }catch(err){
+    benchmarkContent.innerHTML = `<div class="card error-card">Couldn't reach the backend at ${escapeHtml(API_BASE)}.</div>`;
+  }
+}
+
+loadHealth();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+NREL 5MW REFERENCE WIND TURBINE — TECHNICAL SPECIFICATIONS (PUBLIC BENCHMARK TURBINE)
+Source: Jonkman, J. et al. (2009), "Definition of a 5-MW Reference Wind Turbine
+for Offshore System Development", National Renewable Energy Laboratory (NREL).
+This is the standard public reference turbine used across the wind engineering
+research community (including with the open-source OpenFAST simulator) for
+benchmarking and validation studies, since no manufacturer publishes full
+internal load-calculation data sheets.
+
+GENERAL CONFIGURATION
+- Rated power: 5 MW
+- Rotor orientation / configuration: upwind, 3 blades
+- Control strategy: variable speed, collective pitch control
+- Drivetrain: high-speed, multiple-stage gearbox
+- Rotor diameter: 126 m
+- Hub diameter: 3 m
+- Hub height: 90 m
+- Nacelle dimensions: approximately 2.3 m x 2.3 m x 14.2 m (cuboidal)
+
+WIND SPEED OPERATING ENVELOPE
+- Cut-in wind speed: 3 m/s
+- Rated wind speed: 11.4 m/s
+- Cut-out wind speed: 25 m/s
+
+ROTOR SPEED
+- Cut-in rotor speed: approximately 6.9 rpm
+- Rated rotor speed: 12.1 rpm
+- Note: due to the Region 2.5 control strategy, the turbine can approach a
+  rotor speed near its maximum at wind speeds below rated (around 10.2 m/s),
+  in order to limit tip speed and associated noise emissions at rated power.
+
+DRIVETRAIN / STRUCTURAL PROPERTIES (commonly cited benchmark values)
+- Rotor moment of inertia: approximately 11.77 x 10^6 kg*m^2
+- Generator moment of inertia: approximately 534 kg*m^2
+- Gearbox ratio: approximately 1:97
+- Drivetrain torsional stiffness: approximately 867 x 10^6 N*m/rad
+- Tower first bending stiffness (equivalent modal): approximately 1.81 x 10^6 N/m
+
+USAGE CONTEXT
+This turbine model is distributed with, and used as a standard validation case
+for, the open-source OpenFAST aero-hydro-servo-elastic simulation tool
+maintained by NREL — the public research-community equivalent of a proprietary
+internal aeroelastic simulator. It is the turbine model most commonly used in
+published aeroelastic load studies because its full geometry, mass, and
+stiffness properties are openly published, unlike commercial turbine models.
+
+NOTE ON THIS DOCUMENT
+This is a paraphrased summary of specification values reported consistently
+across multiple public engineering papers citing the original NREL report. It
+is used here as a stand-in for a manufacturer turbine data sheet, since it is
+the closest fully public, fully structured analogue available.

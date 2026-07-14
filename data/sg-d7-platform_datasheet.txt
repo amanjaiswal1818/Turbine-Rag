@@ -1,0 +1,33 @@
+SIEMENS GAMESA D7 PLATFORM AND SG 14-222 DD — TECHNICAL OVERVIEW (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens Gamesa platform brochures and industry
+press coverage.
+
+D7 PLATFORM
+- Models: SWT-6.0-154 and SWT-7.0-154
+- Rated power: 6.0 MW and 7.0 MW variants sharing a 154 m rotor
+- Drivetrain: direct drive
+- Positioning: offshore platform, legacy "SWT" naming predating the
+  Siemens-Gamesa merger
+
+SG 14-222 DD (newer generation offshore model)
+- Rated power: approximately 14 MW (announced with potential uprating)
+- Rotor diameter: 222 m
+- Swept area: approximately 39,000 m^2
+- Blade: uses Siemens Gamesa's B108 blade, approximately 108 m long
+- Drivetrain: direct drive
+- Positioning: competes directly with GE's Haliade-X in the 12-14 MW offshore
+  class; conditionally selected for projects including Dominion Energy's
+  Virginia offshore wind project and Sofia Offshore Wind Farm (UK)
+
+DESIGN CONTEXT
+The D7 platform and its successors represent Siemens Gamesa's direct-drive
+offshore product line, distinct from the geared onshore G-platform and 5.X
+platform models. Direct-drive designs remove the gearbox entirely, reducing
+drivetrain component count at the cost of a larger, heavier generator.
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly available brochure and
+press content, prepared for a retrieval-augmented-generation technical demo.
+Detailed numeric specs beyond what is listed here (exact power curves,
+certified sound levels) are not publicly published and are intentionally
+omitted rather than estimated.

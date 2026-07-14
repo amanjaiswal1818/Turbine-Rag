@@ -1,0 +1,39 @@
+SIEMENS WIND TURBINE SWT-2.3-101 — TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Siemens wind turbine brochure (SWT-2.3-101), positioned
+for moderate wind conditions, part of the Siemens 2.3 MW turbine family alongside
+the SWT-2.3-93 (high turbulence sites) and SWT-2.3-82 (low wind sites).
+
+ROTOR
+- Rotor diameter: 101 m
+- Swept area: approximately 8,000 m^2
+- Rotor speed range: 6 to 16 rpm
+- Power regulation: pitch regulation with variable speed
+- Blade type: B49, blade length 49 m, full-span pitching
+
+YAW SYSTEM
+- Type: active, hydraulic
+
+DRIVETRAIN
+- Gearbox type: 3-stage planetary/helical
+- Gearbox ratio: 1:91
+- Gearbox oil filtering: inline and offline filtration
+- Gearbox cooling: separate oil cooler
+- Approximate oil volume: 400 liters
+- Mechanical brake: hydraulic disc brake
+
+GENERATOR AND MONITORING
+- Generator cooling: active cooling system
+- Monitoring: SCADA system with remote control (WebWPS), full turbine control
+
+POSITIONING WITHIN THE PRODUCT FAMILY
+The SWT-2.3-101 is designed to increase energy yield at sites with moderate wind
+conditions, sitting between the SWT-2.3-82 (optimized for low wind) and the
+SWT-2.3-93 (optimized for high-turbulence sites) in the same 2.3 MW power class.
+Advanced blade technology on the B49 blade is intended to allow quieter operation
+while optimizing power output through pitch control.
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published brochure data,
+prepared for a retrieval-augmented-generation technical demo. It illustrates the
+kind of structured technical content the system is designed to index and cite —
+it is not a substitute for the full manufacturer datasheet.

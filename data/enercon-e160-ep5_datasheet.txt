@@ -1,0 +1,38 @@
+ENERCON E-160 EP5 (E1/E2/E3 VARIANTS) — TECHNICAL DATA SHEET (SAMPLE, PUBLIC SOURCE)
+Source: publicly available Enercon GmbH product information and technical
+specification sheets.
+
+GENERAL
+- Manufacturer: Enercon GmbH (Germany), in business since 1984
+- Variants: E1 (4.60 MW), E2 (5.50 MW), E3 (5.56 MW) — same rotor and tower,
+  differing in generator/converter configuration and IEC wind class rating
+- Wind class (IEC): IIIA for the E3 variant
+- Design service life: 20 years (IEC IIIA site), extendable to 25 years for
+  lower-turbulence IEC S sites
+
+ROTOR
+- Rotor diameter: 160 m
+- Swept area: approximately 20,106 m^2
+- Rotor type: upwind, active pitch control, 3 blades
+- Cut-in wind speed: 2.5 m/s
+- Cut-out wind speed: 22 m/s (E1/E2 variants) or 28 m/s (E3 variant)
+- Extreme wind speed at hub height (3-second gust): approximately 52.5 m/s
+- Rotational speed range: approximately 4.4 to 11.52 rpm depending on variant
+
+DRIVETRAIN AND ELECTRICAL
+- Drivetrain: gearless (direct drive), consistent with Enercon's long-standing
+  gearless turbine design philosophy
+- Generator: multi-pole synchronous generator (permanent magnet, E2/E3) or
+  synchronous permanent (E1)
+- Grid feed: IGBT-controlled full power converter
+- Grid frequency: 50 Hz
+- Tower construction: steel tube, or hybrid steel/concrete (HST) tower option
+
+OPERATING CONDITIONS
+- Ambient temperature for normal operation: -10C to +40C
+- Extreme temperature range: -20C to +50C
+
+NOTE ON THIS DOCUMENT
+This is a condensed, paraphrased summary of publicly published product
+specification sheets, prepared for a retrieval-augmented-generation
+technical demo.
