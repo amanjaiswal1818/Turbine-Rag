@@ -75,10 +75,60 @@ data/*.txt|*.pdf              data_docassistant/*.rst
 
 ## Quick start
 
+### Prerequisites
+
+- Python 3.10+
+- pip
+- A free [Groq API key](https://console.groq.com/keys) (default provider) —
+  or an Anthropic key, or none at all if you just want to run in `mock` mode
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/<your-username>/turbine-rag.git
+cd turbine-rag
+```
+
+### 2. Create and activate a virtual environment
+
+This keeps the project's dependencies separate from anything else on your
+machine. From the repo root:
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Windows (cmd.exe)
+.venv\Scripts\activate.bat
+```
+
+Your terminal prompt should now show `(.venv)`. You'll need to re-activate
+it (same command) every time you open a new terminal to work on this
+project. `.venv/` is already listed in `.gitignore`, so it won't get
+committed.
+
+### 3. Install dependencies
+
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
+
+This installs the core stack (FastAPI, uvicorn, FAISS, scikit-learn, etc.)
+plus the `groq` and `anthropic` client libraries. You don't need to install
+`sentence-transformers`/`torch` unless you switch `EMBEDDING_BACKEND` to
+`e5` (see `backend/requirements.txt` for the commented-out optional block).
+
+### 4. Add your API key
 
 Open `backend/.env` in any text editor and paste in your real Groq (or
 Anthropic) API key — it's already set up with `LLM_PROVIDER=groq` as the
@@ -86,16 +136,38 @@ default, you just need to replace the placeholder key. This file is loaded
 automatically on startup, so you never need to `export` or `$env:` anything
 in your terminal.
 
+(If `backend/.env` doesn't exist — e.g. you're setting this up fresh from a
+clean git clone, since `.env` is gitignored — copy the template first:
+`cp .env.example .env` from inside `backend/`, then edit it.)
+
+### 5. Run the backend
+
+From inside `backend/` (with the virtual environment still active):
+
 ```bash
 uvicorn main:app --reload --port 8000
 ```
 
-Then open `frontend/index.html` directly in a browser. It talks to
-`http://localhost:8000` by default and has three tabs: **Chat**, **Doc
-Assistant**, and **Benchmark**.
+Leave this running. You should see log lines showing both FAISS indexes
+being built. The API is now live at `http://localhost:8000` (check
+`http://localhost:8000/health` in a browser to confirm it's up).
+
+### 6. Open the frontend
+
+In a normal file browser / Finder / Explorer, double-click
+`frontend/index.html` (or open it via `File > Open` in your browser). No
+build step, no dev server needed — it's a single static HTML file that
+talks to `http://localhost:8000` by default and has three tabs: **Chat**,
+**Doc Assistant**, and **Benchmark**.
 
 The backend auto-builds **both** FAISS indexes (turbine + doc-assistant) from
 `data/` and `data_docassistant/` on first startup.
+
+### Stopping / restarting
+
+Stop the server with `Ctrl+C` in the terminal it's running in. Next time,
+you only need steps 2 (activate the venv), 4 (if the key ever changes), and
+5–6 — steps 1 and 3 are one-time setup.
 
 ### Generate the benchmark report
 
