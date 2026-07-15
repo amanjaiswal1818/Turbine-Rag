@@ -85,8 +85,8 @@ data/*.txt|*.pdf              data_docassistant/*.rst
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/<your-username>/turbine-rag.git
-cd turbine-rag
+git clone https://github.com/amanjaiswal1818/Turbine-Rag.git
+cd Turbine-Rag
 ```
 
 ### 2. Create and activate a virtual environment
@@ -220,28 +220,22 @@ no time to debug live. Three layers of fallback:
    your actual demo mode if you'd rather not depend on a live API call in
    front of an audience at all.
 
-Before you go: run through the exact questions/topics you plan to ask, once
-with your real provider, and confirm the answers and citations look right.
-If you're worried about venue wifi, test with `LLM_PROVIDER=mock` as your
-safety net and be ready to switch `LLM_PROVIDER` back if their network is
-fine.
-
-## What's deliberately out of scope (say this out loud in the interview)
+## What's deliberately out of scope
 
 One thing was scoped out on purpose:
 
 - **Paper -> recreate code -> compare to reference** (the posting's
   "unsteady background flow" example). This is the most technically
-  demanding item on their list — it requires an unambiguous enough paper,
-  a trustworthy reference implementation, and ideally an aeroelasticity
+  demanding item on the list — it requires an unambiguous enough paper, a
+  trustworthy reference implementation, and ideally an aeroelasticity
   specialist checking that a numerically close result is also physically
-  correct for the right reasons. Worth naming as "what I'd tackle with more
-  time and the right domain reviewer," rather than attempting a rushed,
-  possibly misleading version of it.
+  correct for the right reasons. It's a natural next step with more time
+  and the right domain reviewer, rather than something to attempt in a
+  rushed or potentially misleading form.
 
-Being upfront that this uses public data as a stand-in for their proprietary
-turbine data sheets and BHawC — and that this one item wasn't attempted
-given the timeline — is a stronger position than overclaiming.
+This project uses public data as a stand-in for the proprietary turbine
+data sheets and BHawC documentation referenced in the posting, and this one
+item wasn't attempted given the timeline.
 
 ## Project structure
 
