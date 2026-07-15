@@ -2,18 +2,19 @@
 
 A retrieval-augmented-generation chatbot that answers technical questions
 about wind turbines with source-linked citations, plus a documentation
-assistant and a benchmarking suite — covering all of the posting's core
-deliverables except the paper-to-code comparison stretch goal (noted at the
-bottom).
+assistant and a benchmarking suite — inspired by the core deliverables of a
+real-world "AI for turbine load engineering" internship brief (chatbot,
+docs assistant, benchmarking, use-case mapping), minus the paper-to-code
+comparison stretch goal (noted at the bottom).
 
 Built on **public data** (Siemens Gamesa public brochures, the NREL 5MW
-reference turbine, real OpenFAST public documentation) as a stand-in for the
-proprietary turbine data sheets / BHawC documentation referenced in the
-posting.
+reference turbine, real OpenFAST public documentation) as a stand-in for
+the kind of proprietary turbine data sheets / BHawC documentation a real
+engineering team would use internally.
 
 ## What's built
 
-| Posting's deliverable | This project |
+| Target deliverable | This project |
 |---|---|
 | Turbine documentation chatbot with sourced answers | **PoC 1** — `data/` corpus + Chat tab |
 | BHawC release-notes -> user documentation | **PoC 2** — `data_docassistant/` (real OpenFAST docs) + Doc Assistant tab |
@@ -48,10 +49,9 @@ data/*.txt|*.pdf              data_docassistant/*.rst
 - **embeddings.py** — two interchangeable backends:
   - `tfidf` (default): TF-IDF + SVD, fully offline, zero downloads, zero API
     keys. Always works, including on a restricted venue network.
-  - `e5`: `intfloat/multilingual-e5-base` via sentence-transformers, same
-    model used in the InnovQube project. Higher quality, needs an
-    unrestricted internet connection the first time (downloads weights from
-    Hugging Face).
+  - `e5`: `intfloat/multilingual-e5-base` via sentence-transformers. Higher
+    quality, needs an unrestricted internet connection the first time
+    (downloads weights from Hugging Face).
 - **rag_store.py** — chunks PDFs/text/rst files (page-aware for PDFs), embeds
   them, indexes with FAISS (`IndexFlatIP`, cosine similarity), and persists
   the index to disk. Used for both the turbine corpus and the doc-assistant
@@ -140,6 +140,18 @@ in your terminal.
 clean git clone, since `.env` is gitignored — copy the template first:
 `cp .env.example .env` from inside `backend/`, then edit it.)
 
+#### Environment variables reference
+
+| Variable | Required | Default | Notes |
+|---|---|---|---|
+| `LLM_PROVIDER` | Yes | `groq` | `groq`, `anthropic`, or `mock` (no key needed, extractive-only) |
+| `GROQ_API_KEY` | If `LLM_PROVIDER=groq` | — | From [console.groq.com/keys](https://console.groq.com/keys) |
+| `GROQ_MODEL` | No | `llama-3.1-8b-instant` | Has a higher free-tier request cap than the 70b model |
+| `ANTHROPIC_API_KEY` | If `LLM_PROVIDER=anthropic` | — | From the Anthropic Console |
+| `ANTHROPIC_MODEL` | No | `claude-sonnet-4-6` | Only used if `LLM_PROVIDER=anthropic` |
+| `EMBEDDING_BACKEND` | No | `tfidf` | `tfidf` (offline) or `e5` (needs internet + extra deps) |
+| `FALLBACK_TO_EXTRACTIVE` | No | `true` | Auto-fallback to the top retrieved passage if the LLM call fails |
+
 ### 5. Run the backend
 
 From inside `backend/` (with the virtual environment still active):
@@ -224,18 +236,19 @@ no time to debug live. Three layers of fallback:
 
 One thing was scoped out on purpose:
 
-- **Paper -> recreate code -> compare to reference** (the posting's
-  "unsteady background flow" example). This is the most technically
-  demanding item on the list — it requires an unambiguous enough paper, a
-  trustworthy reference implementation, and ideally an aeroelasticity
-  specialist checking that a numerically close result is also physically
-  correct for the right reasons. It's a natural next step with more time
-  and the right domain reviewer, rather than something to attempt in a
-  rushed or potentially misleading form.
+- **Paper -> recreate code -> compare to reference** (e.g. taking an
+  internal paper on a topic like unsteady background flow and having an AI
+  tool regenerate the associated calculation code). This is the most
+  technically demanding item on the list — it requires an unambiguous
+  enough paper, a trustworthy reference implementation, and ideally an
+  aeroelasticity specialist checking that a numerically close result is
+  also physically correct for the right reasons. It's a natural next step
+  with more time and the right domain reviewer, rather than something to
+  attempt in a rushed or potentially misleading form.
 
-This project uses public data as a stand-in for the proprietary turbine
-data sheets and BHawC documentation referenced in the posting, and this one
-item wasn't attempted given the timeline.
+This project uses public data as a stand-in for the kind of proprietary
+turbine data sheets and BHawC documentation a real engineering team would
+work with, and this one item wasn't attempted given the timeline.
 
 ## Project structure
 
